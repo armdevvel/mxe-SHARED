@@ -8,7 +8,7 @@ $(PKG)_CHECKSUM := 128b467c4ed03264c187405172a4e83049342cc8cc2f655f53a2d0ee9d377
 $(PKG)_SUBDIR   := $(PKG)-$($(PKG)_VERSION)
 $(PKG)_FILE     := $(PKG)-$($(PKG)_VERSION).tar.gz
 $(PKG)_URL      := http://caca.zoy.org/files/$(PKG)/$($(PKG)_FILE)
-$(PKG)_DEPS     := cc dlfcn-win32 freeglut ncurses zlib
+$(PKG)_DEPS     := cc dlfcn-win32 freeglut mesa ncurses zlib
 
 define $(PKG)_UPDATE
     $(WGET) -q -O- 'http://caca.zoy.org/wiki/libcaca' | \
@@ -24,7 +24,7 @@ define $(PKG)_BUILD
         $(SED) -i 's/__declspec(dllimport)//' '$(1)/caca/caca0.h')
     cd '$(BUILD_DIR)' && \
     env GL_CFLAGS='-I$(PREFIX)/$(TARGET)' \
-    env GL_LIBS="`$(TARGET)-pkg-config --libs mesa`" \
+    env GL_LIBS="`$(TARGET)-pkg-config --libs opengl`" \
     '$(SOURCE_DIR)/configure' \
         $(MXE_CONFIGURE_OPTS) \
         --disable-csharp \

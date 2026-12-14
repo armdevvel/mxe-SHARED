@@ -24,6 +24,9 @@ define $(PKG)_BUILD
     '$(MXE_NINJA)' -C '$(BUILD_DIR)' -j '$(JOBS)'
     '$(MXE_NINJA)' -C '$(BUILD_DIR)' install
 
+    # Wrong lib name for LLVM
+    mv '$(PREFIX)/$(TARGET)/lib/opengl32.dll.a' '$(PREFIX)/$(TARGET)/lib/libopengl32.dll.a'
+
     # Not (fully) installed with the ninja install
     for i in EGL GL GLES GLES2 GLES3 KHR; do \
         $(INSTALL) -d "$(PREFIX)/$(TARGET)/include/$$i"; \
